@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Design Tokens — Warm Neutral Minimal + Single Accent (Burnt Terracotta)
+   ========================================================================== */
+
+:root {
+  /* Colours (Light Mode) */
+  --color-bg: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efeae1;
+  --color-border: #e4dfd5;
+  --color-border-strong: #cfc8ba;
+
+  --color-ink: #18181b;
+  --color-ink-muted: #52525b;
+  --color-ink-subtle: #71717a;
+
+  /* Single Accent Colour: Burnt Terracotta */
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-accent-soft: rgba(194, 65, 12, 0.1);
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 3vw, 2.25rem);
+  --text-hero: clamp(2.5rem, 6vw, 4.5rem);
+
+  /* Spacing & Radii */
+  --space-section: clamp(4.5rem, 8vw, 7rem);
+  --container-max: 1120px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Single Motion System */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-reveal: 520ms;
+}
+
+.dark {
+  --color-bg: #111110;
+  --color-surface: #191917;
+  --color-surface-muted: #22211e;
+  --color-border: #2b2a27;
+  --color-border-strong: #3f3d38;
+
+  --color-ink: #f4f2ed;
+  --color-ink-muted: #a1a09a;
+  --color-ink-subtle: #787771;
+
+  --color-accent: #ea580c;
+  --color-accent-hover: #f97316;
+  --color-accent-soft: rgba(234, 88, 12, 0.14);
+}

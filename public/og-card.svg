@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F7F5F0" />
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="2" />
+  <rect x="120" y="130" width="56" height="6" rx="3" fill="#C2410C" />
+  <text x="120" y="245" fill="#18181B" font-family="system-ui, sans-serif" font-size="76" font-weight="700" letter-spacing="-2">
+    Santhosh S
+  </text>
+  <text x="120" y="315" fill="#52525B" font-family="system-ui, sans-serif" font-size="34" font-weight="500">
+    B.Tech AI &amp; DS Student · Krishnagiri, Tamil Nadu
+  </text>
+  <text x="120" y="425" fill="#71717A" font-family="system-ui, sans-serif" font-size="26">
+    Python · C · Web Interfaces · Sensor-Integrated Systems
+  </text>
+  <text x="120" y="510" fill="#C2410C" font-family="system-ui, sans-serif" font-size="22" font-weight="600">
+    santhoshsenthilkumar45@gmail.com
+  </text>
+</svg>
