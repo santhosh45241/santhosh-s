@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, FileText, FolderKanban, Home, Mail, Monitor, Moon, Search, Sun } from "lucide-react";
+import { ArrowRight, FileText, FolderKanban, Home, Mail, Search } from "lucide-react";
 import { projects } from "../data/projects";
 import { profile } from "../data/profile";
 
-export function CommandPalette({ open, onClose, onOpenResume, setTheme }) {
+export function CommandPalette({ open, onClose, onOpenResume }) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
@@ -12,31 +12,30 @@ export function CommandPalette({ open, onClose, onOpenResume, setTheme }) {
 
   const items = useMemo(() => {
     const base = [
-      { id: "home", group: "Navigate", label: "Home", Icon: Home, action: () => navigate("/") },
-      { id: "about", group: "Navigate", label: "About & Education", Icon: ArrowRight, action: () => navigate("/#about") },
-      { id: "exp", group: "Navigate", label: "Experience & Certifications", Icon: ArrowRight, action: () => navigate("/#experience") },
-      { id: "skills", group: "Navigate", label: "Skills", Icon: ArrowRight, action: () => navigate("/#skills") },
-      { id: "projects", group: "Navigate", label: "All Projects", Icon: FolderKanban, action: () => navigate("/projects") },
-      { id: "blog", group: "Navigate", label: "Blog", Icon: ArrowRight, action: () => navigate("/blog") },
-      { id: "contact", group: "Navigate", label: "Contact", Icon: Mail, action: () => navigate("/contact") },
+      { id: "home", group: "Section", label: "Home", Icon: Home, action: () => navigate("/") },
+      { id: "about", group: "Section", label: "About Me & Education", Icon: ArrowRight, action: () => navigate("/#about") },
+      { id: "skills", group: "Section", label: "Technical Skills", Icon: ArrowRight, action: () => navigate("/#skills") },
+      { id: "projects-sec", group: "Section", label: "Featured Projects", Icon: ArrowRight, action: () => navigate("/#projects") },
+      { id: "exp", group: "Section", label: "Experience & Certifications", Icon: ArrowRight, action: () => navigate("/#experience") },
+      { id: "contact-sec", group: "Section", label: "Get In Touch", Icon: Mail, action: () => navigate("/#contact") },
+      { id: "projects", group: "Page", label: "Projects Archive (/projects)", Icon: FolderKanban, action: () => navigate("/projects") },
+      { id: "blog", group: "Page", label: "Blog (/blog)", Icon: ArrowRight, action: () => navigate("/blog") },
+      { id: "contact", group: "Page", label: "Contact Page (/contact)", Icon: Mail, action: () => navigate("/contact") },
       ...projects.map((p) => ({
         id: `project-${p.slug}`,
-        group: "Projects",
+        group: "Case Study",
         label: p.title,
         Icon: FolderKanban,
         action: () => navigate(`/projects/${p.slug}`),
       })),
-      { id: "resume", group: "Actions", label: "Open Résumé Preview", Icon: FileText, action: () => onOpenResume() },
+      { id: "resume", group: "Action", label: "Open Résumé Preview", Icon: FileText, action: () => onOpenResume() },
       {
         id: "copy-email",
-        group: "Actions",
+        group: "Action",
         label: `Copy Email (${profile.email})`,
         Icon: Mail,
         action: () => navigator.clipboard?.writeText(profile.email),
       },
-      { id: "theme-light", group: "Theme", label: "Switch to Light Theme", Icon: Sun, action: () => setTheme("light") },
-      { id: "theme-dark", group: "Theme", label: "Switch to Dark Theme", Icon: Moon, action: () => setTheme("dark") },
-      { id: "theme-system", group: "Theme", label: "Use System Theme", Icon: Monitor, action: () => setTheme("system") },
     ];
 
     const q = query.trim().toLowerCase();
@@ -46,7 +45,7 @@ export function CommandPalette({ open, onClose, onOpenResume, setTheme }) {
         item.label.toLowerCase().includes(q) ||
         item.group.toLowerCase().includes(q)
     );
-  }, [navigate, onOpenResume, query, setTheme]);
+  }, [navigate, onOpenResume, query]);
 
   useEffect(() => {
     if (open) {
@@ -91,7 +90,7 @@ export function CommandPalette({ open, onClose, onOpenResume, setTheme }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-20 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-20 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
@@ -101,27 +100,27 @@ export function CommandPalette({ open, onClose, onOpenResume, setTheme }) {
     >
       <div
         onKeyDown={handleKeyDown}
-        className="w-full max-w-lg overflow-hidden rounded-md border border-border-strong bg-surface shadow-2xl"
+        className="w-full max-w-lg border-[4px] border-secondary bg-white shadow-brutal-lg"
       >
-        <div className="flex items-center gap-3 border-b border-border px-4 py-3">
-          <Search className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b-[3px] border-secondary bg-primary px-4 py-3">
+          <Search className="h-4 w-4 text-secondary" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to a page, project, résumé, or theme..."
+            placeholder="Jump to section, project, or résumé..."
             aria-label="Search commands"
-            className="w-full bg-transparent text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
+            className="w-full bg-transparent text-sm font-bold text-secondary placeholder:text-secondary/60 focus:outline-none"
           />
-          <kbd className="rounded border border-border px-1.5 py-0.5 text-[11px] text-ink-subtle">
+          <kbd className="border-2 border-secondary bg-white px-1.5 py-0.5 text-[10px] font-black text-secondary">
             ESC
           </kbd>
         </div>
 
         <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
           {items.length === 0 ? (
-            <li className="px-3 py-6 text-center text-sm text-ink-muted">
+            <li className="px-3 py-6 text-center text-sm font-bold text-secondary/70">
               No matching commands found.
             </li>
           ) : (
@@ -134,17 +133,23 @@ export function CommandPalette({ open, onClose, onOpenResume, setTheme }) {
                     type="button"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => runItem(item)}
-                    className={`flex w-full items-center justify-between rounded-sm px-3 py-2.5 text-left text-sm transition-colors ${
+                    className={`flex w-full items-center justify-between border-2 px-3 py-2.5 text-left text-sm font-bold transition-colors ${
                       isSelected
-                        ? "bg-surface-muted text-accent"
-                        : "text-ink hover:bg-surface-muted"
+                        ? "border-secondary bg-secondary text-primary"
+                        : "border-transparent text-secondary hover:bg-accent"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
                       <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{item.label}</span>
                     </span>
-                    <span className="text-xs text-ink-subtle">{item.group}</span>
+                    <span
+                      className={`text-[10px] font-black uppercase tracking-wider ${
+                        isSelected ? "text-primary" : "text-secondary/60"
+                      }`}
+                    >
+                      {item.group}
+                    </span>
                   </button>
                 </li>
               );

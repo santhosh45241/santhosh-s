@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { projects } from "../data/projects";
 import { profile } from "../data/profile";
 import { Reveal } from "../components/Reveal";
+import { SectionHeading } from "../components/SectionHeading";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export function ProjectsPage() {
@@ -13,67 +14,58 @@ export function ProjectsPage() {
   });
 
   return (
-    <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-20">
-      <Reveal>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-          Work Archive
-        </p>
-        <h1 className="mt-3 font-display text-3xl font-bold text-ink sm:text-5xl">
-          Projects
-        </h1>
-        <p className="mt-4 max-w-2xl text-base text-ink-muted">
-          Projects built and documented from my coursework and personal learning. Each entry
-          links to a structured case study.
-        </p>
-      </Reveal>
+    <div className="bg-accent px-6 py-16 sm:px-12 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <SectionHeading prefix="WORK" highlight="ARCHIVE" />
+          <p className="mx-auto -mt-8 mb-12 max-w-2xl text-center text-sm font-bold text-secondary/80 sm:text-base">
+            Projects built and documented from coursework and hands-on engineering work.
+          </p>
+        </Reveal>
 
-      <div className="mt-10 grid gap-6">
-        {projects.map((project, idx) => (
-          <Reveal key={project.slug} delayMs={idx * 60}>
-            <article className="rounded-md border border-border bg-surface p-6 transition-colors hover:border-border-strong sm:p-8">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                  {project.category}
-                </span>
-                <span className="text-xs text-ink-subtle">{project.period}</span>
-              </div>
+        <div className="grid gap-8 md:grid-cols-2">
+          {projects.map((project, idx) => (
+            <Reveal key={project.slug} delayMs={idx * 60}>
+              <article className="flex h-full flex-col border-[3px] border-secondary bg-white p-6 shadow-brutal transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black uppercase tracking-widest text-secondary/60">
+                  <span>{project.category}</span>
+                  <span>{project.period}</span>
+                </div>
 
-              <h2 className="mt-3 font-display text-2xl font-bold text-ink">
-                <Link
-                  to={`/projects/${project.slug}`}
-                  className="transition-colors hover:text-accent"
-                >
-                  {project.title}
-                </Link>
-              </h2>
+                <h2 className="mt-3 text-2xl font-black uppercase tracking-tight text-secondary">
+                  <Link to={`/projects/${project.slug}`} className="hover:underline">
+                    {project.title}
+                  </Link>
+                </h2>
 
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
-                {project.summary}
-              </p>
+                <p className="mt-3 flex-grow text-sm font-semibold leading-relaxed text-secondary/80 sm:text-base">
+                  {project.summary}
+                </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-                <div className="flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-sm bg-surface-muted px-2.5 py-1 text-xs font-medium text-ink-muted"
+                      className="border-2 border-secondary bg-primary px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-secondary shadow-brutal-sm"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <Link
-                  to={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
-                >
-                  Open Case Study
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          </Reveal>
-        ))}
+                <div className="mt-6 border-t-[3px] border-secondary pt-4">
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 border-2 border-secondary bg-secondary px-4 py-2 text-xs font-black uppercase tracking-wider text-primary shadow-brutal-sm hover:bg-primary hover:text-secondary"
+                  >
+                    Open Case Study
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </div>
   );

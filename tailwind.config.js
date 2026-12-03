@@ -1,33 +1,22 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        canvas: "var(--color-bg)",
-        surface: "var(--color-surface)",
-        "surface-muted": "var(--color-surface-muted)",
-        border: "var(--color-border)",
-        "border-strong": "var(--color-border-strong)",
-        ink: "var(--color-ink)",
-        "ink-muted": "var(--color-ink-muted)",
-        "ink-subtle": "var(--color-ink-subtle)",
-        accent: "var(--color-accent)",
-        "accent-hover": "var(--color-accent-hover)",
-        "accent-soft": "var(--color-accent-soft)",
+        primary: "var(--color-primary)",
+        "primary-hover": "var(--color-primary-hover)",
+        secondary: "var(--color-secondary)",
+        accent: "var(--color-canvas)",
       },
       fontFamily: {
-        display: ["var(--font-display)"],
-        sans: ["var(--font-sans)"],
+        sans: ["var(--font-inter)"],
+        display: ["var(--font-inter)"],
       },
-      borderRadius: {
-        sm: "var(--radius-sm)",
-        md: "var(--radius-md)",
-        lg: "var(--radius-lg)",
-      },
-      transitionTimingFunction: {
-        easeOutExpo: "var(--ease-out)",
+      boxShadow: {
+        "brutal-sm": "3px 3px 0px 0px #171717",
+        brutal: "5px 5px 0px 0px #171717",
+        "brutal-lg": "8px 8px 0px 0px #171717",
       },
     },
   },
