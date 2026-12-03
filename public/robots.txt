@@ -1,5 +1,4 @@
-# TODO: Replace with your deployed domain URL once live
 User-agent: *
 Allow: /
 
-Sitemap: https://santhosh-portfolio.vercel.app/sitemap.xml
+Sitemap: https://protpilo.vercel.app/sitemap.xml

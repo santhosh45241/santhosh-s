@@ -11,8 +11,7 @@ export const profile = {
   email: "santhoshsenthilkumar45@gmail.com",
   phone: "9342468677",
 
-  // TODO: Replace with your live Vercel or Netlify deployment URL
-  siteUrl: "https://santhosh-portfolio.vercel.app",
+  siteUrl: "https://protpilo.vercel.app",
 
   avatar: "/avatar.jpg",
   resumeUrl: "/resume.pdf",
