@@ -90,7 +90,7 @@ export function CommandPalette({ open, onClose, onOpenResume }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-20 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
@@ -100,10 +100,10 @@ export function CommandPalette({ open, onClose, onOpenResume }) {
     >
       <div
         onKeyDown={handleKeyDown}
-        className="w-full max-w-lg border-[4px] border-secondary bg-white shadow-brutal-lg"
+        className="w-full max-w-lg border-2 border-primary bg-card shadow-brutal-lg"
       >
-        <div className="flex items-center gap-3 border-b-[3px] border-secondary bg-primary px-4 py-3">
-          <Search className="h-4 w-4 text-secondary" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b-2 border-edge bg-bg px-4 py-3">
+          <Search className="h-4 w-4 text-primary" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -111,16 +111,16 @@ export function CommandPalette({ open, onClose, onOpenResume }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to section, project, or résumé..."
             aria-label="Search commands"
-            className="w-full bg-transparent text-sm font-bold text-secondary placeholder:text-secondary/60 focus:outline-none"
+            className="w-full bg-transparent text-sm font-bold text-heading placeholder:text-body/60 focus:outline-none"
           />
-          <kbd className="border-2 border-secondary bg-white px-1.5 py-0.5 text-[10px] font-black text-secondary">
+          <kbd className="border-2 border-edge bg-card px-1.5 py-0.5 text-[10px] font-black text-body">
             ESC
           </kbd>
         </div>
 
         <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
           {items.length === 0 ? (
-            <li className="px-3 py-6 text-center text-sm font-bold text-secondary/70">
+            <li className="px-3 py-6 text-center text-sm font-bold text-body">
               No matching commands found.
             </li>
           ) : (
@@ -133,10 +133,10 @@ export function CommandPalette({ open, onClose, onOpenResume }) {
                     type="button"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => runItem(item)}
-                    className={`flex w-full items-center justify-between border-2 px-3 py-2.5 text-left text-sm font-bold transition-colors ${
+                    className={`flex w-full items-center justify-between px-3 py-2.5 text-left text-sm font-bold transition-colors ${
                       isSelected
-                        ? "border-secondary bg-secondary text-primary"
-                        : "border-transparent text-secondary hover:bg-accent"
+                        ? "bg-primary text-on-primary"
+                        : "text-heading hover:bg-card-hover"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
@@ -145,7 +145,7 @@ export function CommandPalette({ open, onClose, onOpenResume }) {
                     </span>
                     <span
                       className={`text-[10px] font-black uppercase tracking-wider ${
-                        isSelected ? "text-primary" : "text-secondary/60"
+                        isSelected ? "text-on-primary" : "text-body"
                       }`}
                     >
                       {item.group}

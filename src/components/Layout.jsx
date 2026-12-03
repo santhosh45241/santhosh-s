@@ -21,7 +21,6 @@ export function Layout({ children }) {
   const [activeSection, setActiveSection] = useState("home");
   const { pathname, hash } = useLocation();
 
-  // Global Cmd+K / Ctrl+K shortcut
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -33,7 +32,6 @@ export function Layout({ children }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Scroll to hash or top on route change
   useEffect(() => {
     if (hash) {
       const target = document.getElementById(hash.slice(1));
@@ -45,7 +43,6 @@ export function Layout({ children }) {
     window.scrollTo(0, 0);
   }, [pathname, hash]);
 
-  // Scroll-spy for Home sections
   useEffect(() => {
     if (pathname !== "/") return;
 
@@ -78,7 +75,7 @@ export function Layout({ children }) {
 
   return (
     <PortfolioUIContext.Provider value={uiValue}>
-      <div className="min-h-screen bg-accent text-secondary">
+      <div className="min-h-screen bg-bg text-body">
         <SeoSchema />
 
         <a href="#main-content" className="skip-link">

@@ -57,28 +57,28 @@ export function ContactPage() {
 
       <div className="grid gap-10 lg:grid-cols-2">
         <Reveal>
-          <div className="space-y-6 border-[3px] border-secondary bg-white p-6 shadow-brutal sm:p-8">
-            <h2 className="text-2xl font-black uppercase text-secondary">Direct Details</h2>
+          <div className="space-y-6 border-2 border-edge bg-card p-6 shadow-brutal sm:p-8">
+            <h2 className="text-2xl font-black uppercase text-heading">Direct Details</h2>
 
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-[3px] border-secondary bg-primary shadow-brutal-sm">
-                <Mail className="h-5 w-5 text-secondary" aria-hidden="true" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
+                <Mail className="h-5 w-5 text-on-primary" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[11px] font-black uppercase tracking-widest text-secondary/60">
+                <p className="text-[11px] font-black uppercase tracking-widest text-primary">
                   Email
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={`mailto:${profile.email}`}
-                    className="break-all text-sm font-black text-secondary hover:underline"
+                    className="break-all text-sm font-black text-heading hover:text-primary"
                   >
                     {profile.email}
                   </a>
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex items-center gap-1 border-2 border-secondary bg-accent px-2 py-0.5 text-[10px] font-black uppercase text-secondary shadow-brutal-sm hover:bg-primary"
+                    className="inline-flex items-center gap-1 border-2 border-edge bg-bg px-2 py-0.5 text-[10px] font-black uppercase text-heading shadow-brutal-sm hover:border-primary hover:bg-primary hover:text-on-primary"
                   >
                     {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     {copied ? "Copied" : "Copy"}
@@ -88,16 +88,16 @@ export function ContactPage() {
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-[3px] border-secondary bg-primary shadow-brutal-sm">
-                <Phone className="h-5 w-5 text-secondary" aria-hidden="true" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
+                <Phone className="h-5 w-5 text-on-primary" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[11px] font-black uppercase tracking-widest text-secondary/60">
+                <p className="text-[11px] font-black uppercase tracking-widest text-primary">
                   Phone
                 </p>
                 <a
                   href={`tel:${profile.phone}`}
-                  className="text-sm font-black text-secondary hover:underline"
+                  className="text-sm font-black text-heading hover:text-primary"
                 >
                   {profile.phone}
                 </a>
@@ -105,24 +105,24 @@ export function ContactPage() {
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-[3px] border-secondary bg-primary shadow-brutal-sm">
-                <MapPin className="h-5 w-5 text-secondary" aria-hidden="true" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
+                <MapPin className="h-5 w-5 text-on-primary" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[11px] font-black uppercase tracking-widest text-secondary/60">
+                <p className="text-[11px] font-black uppercase tracking-widest text-primary">
                   Location
                 </p>
-                <p className="text-sm font-bold text-secondary">{profile.fullAddress}</p>
+                <p className="text-sm font-bold text-heading">{profile.fullAddress}</p>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 border-t-[3px] border-secondary pt-5">
+            <div className="flex flex-wrap gap-3 border-t-2 border-edge pt-5">
               {profile.links.linkedin && (
                 <a
                   href={profile.links.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 border-2 border-secondary bg-accent px-3 py-1.5 text-xs font-black uppercase text-secondary shadow-brutal-sm hover:bg-primary"
+                  className="inline-flex items-center gap-1 border-2 border-edge bg-bg px-3 py-1.5 text-xs font-black uppercase text-heading shadow-brutal-sm hover:border-primary hover:bg-primary hover:text-on-primary"
                 >
                   LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
@@ -132,7 +132,7 @@ export function ContactPage() {
                   href={profile.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 border-2 border-secondary bg-accent px-3 py-1.5 text-xs font-black uppercase text-secondary shadow-brutal-sm hover:bg-primary"
+                  className="inline-flex items-center gap-1 border-2 border-edge bg-bg px-3 py-1.5 text-xs font-black uppercase text-heading shadow-brutal-sm hover:border-primary hover:bg-primary hover:text-on-primary"
                 >
                   GitHub <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
@@ -145,12 +145,12 @@ export function ContactPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="space-y-5 border-[3px] border-secondary bg-white p-6 shadow-brutal sm:p-8"
+            className="space-y-5 border-2 border-edge bg-card p-6 shadow-brutal sm:p-8"
           >
             <div>
               <label
                 htmlFor="contact-name"
-                className="block text-xs font-black uppercase tracking-widest text-secondary"
+                className="block text-xs font-black uppercase tracking-widest text-heading"
               >
                 Your Name
               </label>
@@ -161,14 +161,14 @@ export function ContactPage() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Your name"
-                className="mt-2 w-full border-[3px] border-secondary bg-accent px-4 py-3 text-sm font-bold text-secondary placeholder:text-gray-500 focus:bg-primary/10 focus:outline-none"
+                className="mt-2 w-full border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-xs font-black uppercase tracking-widest text-secondary"
+                className="block text-xs font-black uppercase tracking-widest text-heading"
               >
                 Email Address
               </label>
@@ -179,14 +179,14 @@ export function ContactPage() {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="you@example.com"
-                className="mt-2 w-full border-[3px] border-secondary bg-accent px-4 py-3 text-sm font-bold text-secondary placeholder:text-gray-500 focus:bg-primary/10 focus:outline-none"
+                className="mt-2 w-full border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-subject"
-                className="block text-xs font-black uppercase tracking-widest text-secondary"
+                className="block text-xs font-black uppercase tracking-widest text-heading"
               >
                 Subject
               </label>
@@ -196,14 +196,14 @@ export function ContactPage() {
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder="Internship / Collaboration"
-                className="mt-2 w-full border-[3px] border-secondary bg-accent px-4 py-3 text-sm font-bold text-secondary placeholder:text-gray-500 focus:bg-primary/10 focus:outline-none"
+                className="mt-2 w-full border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-message"
-                className="block text-xs font-black uppercase tracking-widest text-secondary"
+                className="block text-xs font-black uppercase tracking-widest text-heading"
               >
                 Message
               </label>
@@ -214,20 +214,20 @@ export function ContactPage() {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Write your message here..."
-                className="mt-2 w-full resize-none border-[3px] border-secondary bg-accent px-4 py-3 text-sm font-bold text-secondary placeholder:text-gray-500 focus:bg-primary/10 focus:outline-none"
+                className="mt-2 w-full resize-none border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 border-[3px] border-secondary bg-primary px-6 py-4 text-xs font-black uppercase tracking-widest text-secondary shadow-brutal transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-secondary hover:text-primary"
+              className="inline-flex w-full items-center justify-center gap-2 border-2 border-primary bg-primary px-6 py-4 text-xs font-black uppercase tracking-widest text-on-primary shadow-brutal transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-primary-hover"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               Send Message
             </button>
 
             {status && (
-              <p role="status" className="text-xs font-black uppercase text-secondary">
+              <p role="status" className="text-xs font-black uppercase text-primary">
                 {status}
               </p>
             )}

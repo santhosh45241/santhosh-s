@@ -1,13 +1,18 @@
 /* ==========================================================================
-   Neobrutalist Design Tokens — Cream Canvas, White Cards, Amber & Charcoal
+   Emerald Dark Design Tokens — #071A17 Canvas, #102820 Cards, #10B981 Accent
    ========================================================================== */
 
 :root {
-  --color-canvas: #f4f4f0;
-  --color-surface: #ffffff;
-  --color-primary: #ffc107;
-  --color-primary-hover: #e0a800;
-  --color-secondary: #171717;
+  --color-bg: #071a17;
+  --color-card: #102820;
+  --color-card-hover: #15352a;
+  --color-primary: #10b981;
+  --color-primary-hover: #34d399;
+  --color-on-primary: #041511;
+
+  --color-heading: #ffffff;
+  --color-body: #a7bdb3;
+  --color-border: #204c3e;
 
   --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
