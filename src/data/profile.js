@@ -24,7 +24,7 @@ export const profile = {
   // TODO: Add GitHub, LeetCode, X, or Blog URLs when available
   links: {
     linkedin: "https://www.linkedin.com/in/santhosh-senthilkumar-099382369",
-    github: null, // TODO: e.g. "https://github.com/your-username"
+    github: "https://github.com/santhosh45241",
     leetcode: null, // TODO: Optional
     x: null, // TODO: Optional
   },
