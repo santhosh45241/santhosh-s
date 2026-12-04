@@ -12,7 +12,7 @@ export const profile = {
   email: "santhoshsenthilkumar45@gmail.com",
   phone: "9342468677",
 
-  siteUrl: "https://protpilo.vercel.app",
+  siteUrl: "https://santhosh45241.vercel.app",
   avatar: "/avatar.jpg",
   resumeUrl: "/resume.pdf",
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://protpilo.vercel.app/sitemap.xml
+Sitemap: https://santhosh45241.vercel.app/sitemap.xml
