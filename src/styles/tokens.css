@@ -1,24 +1,20 @@
 /* ==========================================================================
-   Warm Beige + Mocha Brown + Charcoal Design Tokens
+   Warm Beige + Mocha Brown + Charcoal Design Tokens (Exact Layout Preserved)
    ========================================================================== */
 
 :root {
   --color-bg: #f5f0e8;
-  --color-sand: #dccdbb;
-  --color-mocha: #8b6f47;
-  --color-mocha-hover: #735a38;
-  --color-surface: #ffffff;
-  --color-border: #e5ddd2;
+  --color-card: #ffffff;
+  --color-card-hover: #efe7da;
+  --color-primary: #8b6f47;
+  --color-primary-hover: #735a38;
+  --color-on-primary: #ffffff;
 
   --color-heading: #242424;
   --color-body: #6b6258;
+  --color-border: #e5ddd2;
 
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
-
-  --shadow-soft: 0 10px 30px -12px rgba(36, 36, 36, 0.08);
-  --shadow-soft-hover: 0 18px 38px -14px rgba(36, 36, 36, 0.13);
-
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-reveal: 560ms;
+  --duration-reveal: 480ms;
 }

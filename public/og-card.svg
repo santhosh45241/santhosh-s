@@ -1,20 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <rect width="1200" height="630" fill="#F5F0E8" />
-  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#FFFFFF" stroke="#E5DDD2" stroke-width="2" />
-  <rect x="120" y="128" width="220" height="36" rx="18" fill="#DCCDBB" fill-opacity="0.55" />
-  <text x="142" y="152" fill="#8B6F47" font-family="system-ui, sans-serif" font-size="16" font-weight="600">
-    B.Tech AI &amp; DS Student
+  <rect x="76" y="76" width="1060" height="490" fill="#DCCDBB" />
+  <rect x="64" y="64" width="1060" height="490" fill="#FFFFFF" stroke="#E5DDD2" stroke-width="5" />
+  <rect x="120" y="120" width="240" height="44" fill="#8B6F47" />
+  <text x="140" y="150" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="900">
+    AI &amp; DATA SCIENCE
   </text>
-  <text x="120" y="255" fill="#242424" font-family="Georgia, serif" font-size="76" font-weight="700">
-    Santhosh S
+  <text x="120" y="268" fill="#242424" font-family="system-ui, sans-serif" font-size="72" font-weight="900">
+    SANTHOSH S
   </text>
-  <text x="120" y="330" fill="#6B6258" font-family="system-ui, sans-serif" font-size="30" font-weight="500">
-    Krishnagiri, Tamil Nadu · V.S.B College of Engineering Technical Campus
+  <text x="120" y="345" fill="#6B6258" font-family="system-ui, sans-serif" font-size="30" font-weight="700">
+    B.Tech AI &amp; DS Student · Krishnagiri, Tamil Nadu
   </text>
-  <text x="120" y="405" fill="#6B6258" font-family="system-ui, sans-serif" font-size="24">
+  <text x="120" y="410" fill="#6B6258" font-family="system-ui, sans-serif" font-size="24" font-weight="600">
     Python · C Basics · Web &amp; Sensor Systems · Graphic Design
   </text>
-  <text x="120" y="495" fill="#8B6F47" font-family="system-ui, sans-serif" font-size="22" font-weight="600">
+  <text x="120" y="495" fill="#8B6F47" font-family="system-ui, sans-serif" font-size="22" font-weight="800">
     santhoshsenthilkumar45@gmail.com
   </text>
 </svg>

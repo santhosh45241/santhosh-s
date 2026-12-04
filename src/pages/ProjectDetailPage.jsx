@@ -17,17 +17,15 @@ export function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <div className="mx-auto max-w-4xl px-6 py-20 sm:px-8">
-        <div className="rounded-2xl border border-edge bg-surface p-8 shadow-soft">
-          <h1 className="font-display text-3xl font-semibold text-charcoal">
-            Project not found
-          </h1>
-          <p className="mt-3 text-sm text-taupe">
+      <div className="mx-auto max-w-4xl px-6 py-20 sm:px-12">
+        <div className="border-2 border-edge bg-card p-8 shadow-brutal">
+          <h1 className="text-3xl font-black uppercase text-heading">Project not found</h1>
+          <p className="mt-3 text-sm font-medium text-body">
             No project case study matches <code>{slug}</code>.
           </p>
           <Link
             to="/projects"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-mocha px-5 py-2.5 text-sm font-medium text-white"
+            className="mt-6 inline-flex items-center gap-2 border-2 border-primary bg-primary px-4 py-2 text-xs font-black uppercase text-on-primary shadow-brutal-sm"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Projects
@@ -38,28 +36,30 @@ export function ProjectDetailPage() {
   }
 
   return (
-    <article className="mx-auto max-w-4xl px-6 py-16 sm:px-8 sm:py-24">
+    <article className="mx-auto max-w-4xl px-6 py-16 sm:px-12 sm:py-20">
       <Reveal>
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-taupe transition-colors hover:text-mocha"
+          className="inline-flex items-center gap-1.5 border-2 border-edge bg-card px-3.5 py-2 text-xs font-black uppercase tracking-wider text-heading shadow-brutal-sm hover:border-primary hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           All Projects
         </Link>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-sand/50 px-3.5 py-1 text-xs font-medium text-charcoal">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <span className="border-2 border-primary bg-primary px-3 py-1 text-xs font-black uppercase tracking-widest text-on-primary shadow-brutal-sm">
             {project.category}
           </span>
-          <span className="text-xs text-taupe">{project.period}</span>
+          <span className="border-2 border-edge bg-card px-3 py-1 text-xs font-black uppercase text-body shadow-brutal-sm">
+            {project.period}
+          </span>
         </div>
 
-        <h1 className="mt-4 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-5xl">
+        <h1 className="mt-5 text-3xl font-black uppercase leading-tight text-heading sm:text-5xl">
           {project.title}
         </h1>
 
-        <p className="mt-5 text-base leading-relaxed text-taupe sm:text-lg">
+        <p className="mt-5 text-base font-medium leading-relaxed text-body sm:text-lg">
           {project.summary}
         </p>
 
@@ -70,15 +70,15 @@ export function ProjectDetailPage() {
               href={project.links.code}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-mocha px-5 py-2.5 text-sm font-medium text-white shadow-soft hover:bg-mocha-hover"
+              className="inline-flex items-center gap-2 border-2 border-primary bg-primary px-4 py-2.5 text-xs font-black uppercase tracking-wider text-on-primary shadow-brutal-sm hover:bg-primary-hover"
             >
               <Code2 className="h-4 w-4" aria-hidden="true" />
               Source Code
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           ) : (
-            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-edge bg-surface px-4 py-2 text-xs text-taupe">
-              <Code2 className="h-3.5 w-3.5 text-mocha" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 border-2 border-dashed border-edge bg-card px-4 py-2 text-xs font-bold text-body/80">
+              <Code2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               TODO: Add repository URL in src/data/projects.js
             </span>
           )}
@@ -88,38 +88,34 @@ export function ProjectDetailPage() {
               href={project.links.demo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-5 py-2.5 text-sm font-medium text-charcoal shadow-soft hover:border-mocha/50"
+              className="inline-flex items-center gap-2 border-2 border-edge bg-card px-4 py-2.5 text-xs font-black uppercase tracking-wider text-heading shadow-brutal-sm hover:border-primary hover:text-primary"
             >
-              <ExternalLink className="h-4 w-4 text-mocha" aria-hidden="true" />
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
               Live Demo
             </a>
           ) : (
-            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-edge bg-surface px-4 py-2 text-xs text-taupe">
-              <ExternalLink className="h-3.5 w-3.5 text-mocha" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 border-2 border-dashed border-edge bg-card px-4 py-2 text-xs font-bold text-body/80">
+              <ExternalLink className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               TODO: Add demo URL in src/data/projects.js
             </span>
           )}
         </div>
       </Reveal>
 
-      <div className="mt-12 space-y-6 border-t border-edge pt-10">
+      <div className="mt-12 space-y-8 border-t-2 border-edge pt-10">
         <Reveal>
-          <section className="rounded-2xl border border-edge bg-surface p-7 shadow-soft">
-            <h2 className="font-display text-xl font-semibold text-charcoal">
-              1. Problem
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-taupe sm:text-base">
+          <section className="border-2 border-edge bg-card p-6 shadow-brutal">
+            <h2 className="text-lg font-black uppercase text-heading">1. Problem</h2>
+            <p className="mt-3 text-sm font-medium leading-relaxed text-body sm:text-base">
               {project.problem}
             </p>
           </section>
         </Reveal>
 
         <Reveal>
-          <section className="rounded-2xl border border-edge bg-surface p-7 shadow-soft">
-            <h2 className="font-display text-xl font-semibold text-charcoal">
-              2. What I Built
-            </h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-taupe sm:text-base">
+          <section className="border-2 border-edge bg-card p-6 shadow-brutal">
+            <h2 className="text-lg font-black uppercase text-heading">2. What I Built</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm font-medium leading-relaxed text-body sm:text-base">
               {project.whatIBuilt.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -128,13 +124,13 @@ export function ProjectDetailPage() {
         </Reveal>
 
         <Reveal>
-          <section className="rounded-2xl border border-edge bg-surface p-7 shadow-soft">
-            <h2 className="font-display text-xl font-semibold text-charcoal">3. Stack</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
+          <section className="border-2 border-edge bg-card p-6 shadow-brutal">
+            <h2 className="text-lg font-black uppercase text-heading">3. Stack</h2>
+            <div className="mt-4 flex flex-wrap gap-2.5">
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-edge bg-beige/70 px-3.5 py-1 text-xs font-medium text-charcoal"
+                  className="border border-primary/50 bg-bg px-3 py-1.5 text-xs font-black uppercase tracking-wider text-primary shadow-brutal-sm"
                 >
                   {tech}
                 </span>
@@ -144,11 +140,11 @@ export function ProjectDetailPage() {
         </Reveal>
 
         <Reveal>
-          <section className="rounded-2xl border border-edge bg-surface p-7 shadow-soft">
-            <h2 className="font-display text-xl font-semibold text-charcoal">
+          <section className="border-2 border-edge bg-card p-6 shadow-brutal">
+            <h2 className="text-lg font-black uppercase text-heading">
               4. Decisions &amp; Trade-offs
             </h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-taupe sm:text-base">
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm font-medium leading-relaxed text-body sm:text-base">
               {project.decisionsAndTradeoffs.map((note) => (
                 <li key={note}>{note}</li>
               ))}
@@ -157,11 +153,9 @@ export function ProjectDetailPage() {
         </Reveal>
 
         <Reveal>
-          <section className="rounded-2xl border border-edge bg-sand/35 p-7 shadow-soft">
-            <h2 className="font-display text-xl font-semibold text-charcoal">
-              5. Result
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-charcoal sm:text-base">
+          <section className="border-2 border-primary bg-primary p-6 shadow-brutal">
+            <h2 className="text-lg font-black uppercase text-on-primary">5. Result</h2>
+            <p className="mt-3 text-sm font-bold leading-relaxed text-on-primary sm:text-base">
               {project.result}
             </p>
           </section>

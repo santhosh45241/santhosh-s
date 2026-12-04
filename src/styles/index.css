@@ -8,7 +8,7 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
-    font-family: var(--font-sans);
+    font-family: var(--font-inter);
     background-color: var(--color-bg);
     color: var(--color-body);
     -webkit-font-smoothing: antialiased;
@@ -19,47 +19,44 @@
     min-height: 100vh;
     background-color: var(--color-bg);
     color: var(--color-body);
-    line-height: 1.7;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
     color: var(--color-heading);
-    letter-spacing: -0.015em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-mocha);
-    outline-offset: 3px;
-    border-radius: 6px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 
   ::selection {
-    background-color: var(--color-sand);
-    color: var(--color-heading);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
   }
 }
 
-/* Subtle Warm Scrollbar */
+/* Custom Dark Emerald Scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
   background: var(--color-bg);
+  border-left: 2px solid var(--color-border);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-sand);
-  border-radius: 999px;
+  background: var(--color-primary);
   border: 2px solid var(--color-bg);
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-mocha);
+  background: var(--color-primary-hover);
 }
 
 /* Skip Link */
@@ -68,23 +65,25 @@
   left: -9999px;
   top: 0;
   z-index: 100;
-  padding: 0.7rem 1.2rem;
-  background-color: var(--color-mocha);
-  color: #ffffff;
-  font-weight: 500;
-  font-size: 0.875rem;
-  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 900;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
+  border: 2px solid var(--color-heading);
 }
 
-/* Smooth Fade-In Reveal */
+/* Scroll Reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(16px);
   transition:
     opacity var(--duration-reveal) var(--ease-out),
     transform var(--duration-reveal) var(--ease-out);
