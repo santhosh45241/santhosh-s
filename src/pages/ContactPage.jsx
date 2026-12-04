@@ -2,7 +2,6 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
 import { profile } from "../data/profile";
 import { Reveal } from "../components/Reveal";
-import { SectionHeading } from "../components/SectionHeading";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export function ContactPage() {
@@ -50,144 +49,141 @@ export function ContactPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 sm:px-12 sm:py-20">
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
       <Reveal>
-        <SectionHeading prefix="GET IN" highlight="TOUCH" />
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mocha">
+          Get in Touch
+        </p>
+        <h1 className="mt-2 font-display text-4xl font-semibold text-charcoal sm:text-5xl">
+          Contact
+        </h1>
+        <p className="mt-4 max-w-2xl text-base text-taupe">
+          Open to internships, project collaboration, and entry-level engineering roles.
+        </p>
       </Reveal>
 
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="mt-12 grid gap-8 lg:grid-cols-[0.44fr_0.56fr]">
         <Reveal>
-          <div className="space-y-6 border-2 border-edge bg-card p-6 shadow-brutal sm:p-8">
-            <h2 className="text-2xl font-black uppercase text-heading">Direct Details</h2>
+          <div className="space-y-6 rounded-2xl border border-edge bg-surface p-7 shadow-soft sm:p-8">
+            <h2 className="font-display text-2xl font-semibold text-charcoal">
+              Direct Details
+            </h2>
 
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
-                <Mail className="h-5 w-5 text-on-primary" aria-hidden="true" />
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sand/50 text-mocha">
+                <Mail className="h-4 w-4" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[11px] font-black uppercase tracking-widest text-primary">
-                  Email
-                </p>
-                <div className="flex flex-wrap items-center gap-2">
+                <p className="text-xs font-medium text-taupe">Email</p>
+                <div className="mt-0.5 flex flex-wrap items-center gap-2">
                   <a
                     href={`mailto:${profile.email}`}
-                    className="break-all text-sm font-black text-heading hover:text-primary"
+                    className="break-all text-sm font-medium text-charcoal hover:text-mocha"
                   >
                     {profile.email}
                   </a>
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex items-center gap-1 border-2 border-edge bg-bg px-2 py-0.5 text-[10px] font-black uppercase text-heading shadow-brutal-sm hover:border-primary hover:bg-primary hover:text-on-primary"
+                    className="inline-flex items-center gap-1 rounded-full border border-edge bg-beige/60 px-2.5 py-0.5 text-xs font-medium text-taupe hover:text-charcoal"
                   >
-                    {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                    {copied ? <Check className="h-3 w-3 text-mocha" /> : <Copy className="h-3 w-3" />}
                     {copied ? "Copied" : "Copy"}
                   </button>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
-                <Phone className="h-5 w-5 text-on-primary" aria-hidden="true" />
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sand/50 text-mocha">
+                <Phone className="h-4 w-4" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[11px] font-black uppercase tracking-widest text-primary">
-                  Phone
-                </p>
+                <p className="text-xs font-medium text-taupe">Phone</p>
                 <a
                   href={`tel:${profile.phone}`}
-                  className="text-sm font-black text-heading hover:text-primary"
+                  className="mt-0.5 block text-sm font-medium text-charcoal hover:text-mocha"
                 >
                   {profile.phone}
                 </a>
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
-                <MapPin className="h-5 w-5 text-on-primary" aria-hidden="true" />
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sand/50 text-mocha">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[11px] font-black uppercase tracking-widest text-primary">
-                  Location
-                </p>
-                <p className="text-sm font-bold text-heading">{profile.fullAddress}</p>
+                <p className="text-xs font-medium text-taupe">Location</p>
+                <p className="mt-0.5 text-sm text-charcoal">{profile.fullAddress}</p>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 border-t-2 border-edge pt-5">
-              {profile.links.linkedin && (
-                <a
-                  href={profile.links.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 border-2 border-edge bg-bg px-3 py-1.5 text-xs font-black uppercase text-heading shadow-brutal-sm hover:border-primary hover:bg-primary hover:text-on-primary"
-                >
-                  LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              )}
+            <div className="flex flex-wrap gap-3 border-t border-edge pt-5">
               {profile.links.github && (
                 <a
                   href={profile.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 border-2 border-edge bg-bg px-3 py-1.5 text-xs font-black uppercase text-heading shadow-brutal-sm hover:border-primary hover:bg-primary hover:text-on-primary"
+                  className="inline-flex items-center gap-1 rounded-full border border-edge bg-beige/60 px-4 py-1.5 text-xs font-medium text-charcoal hover:border-mocha/50"
                 >
-                  GitHub <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  GitHub <ArrowUpRight className="h-3.5 w-3.5 text-mocha" aria-hidden="true" />
+                </a>
+              )}
+              {profile.links.linkedin && (
+                <a
+                  href={profile.links.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-edge bg-beige/60 px-4 py-1.5 text-xs font-medium text-charcoal hover:border-mocha/50"
+                >
+                  LinkedIn <ArrowUpRight className="h-3.5 w-3.5 text-mocha" aria-hidden="true" />
                 </a>
               )}
             </div>
           </div>
         </Reveal>
 
-        <Reveal delayMs={60}>
+        <Reveal delayMs={70}>
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="space-y-5 border-2 border-edge bg-card p-6 shadow-brutal sm:p-8"
+            className="space-y-5 rounded-2xl border border-edge bg-surface p-7 shadow-soft sm:p-8"
           >
-            <div>
-              <label
-                htmlFor="contact-name"
-                className="block text-xs font-black uppercase tracking-widest text-heading"
-              >
-                Your Name
-              </label>
-              <input
-                id="contact-name"
-                type="text"
-                required
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Your name"
-                className="mt-2 w-full border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
-              />
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="contact-name" className="block text-xs font-medium text-charcoal">
+                  Your Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  placeholder="Your name"
+                  className="mt-1.5 w-full rounded-xl border border-edge bg-beige/40 px-4 py-2.5 text-sm text-charcoal placeholder:text-taupe/60 focus:border-mocha focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-email" className="block text-xs font-medium text-charcoal">
+                  Email Address
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="you@example.com"
+                  className="mt-1.5 w-full rounded-xl border border-edge bg-beige/40 px-4 py-2.5 text-sm text-charcoal placeholder:text-taupe/60 focus:border-mocha focus:outline-none"
+                />
+              </div>
             </div>
 
             <div>
-              <label
-                htmlFor="contact-email"
-                className="block text-xs font-black uppercase tracking-widest text-heading"
-              >
-                Email Address
-              </label>
-              <input
-                id="contact-email"
-                type="email"
-                required
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="you@example.com"
-                className="mt-2 w-full border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="contact-subject"
-                className="block text-xs font-black uppercase tracking-widest text-heading"
-              >
+              <label htmlFor="contact-subject" className="block text-xs font-medium text-charcoal">
                 Subject
               </label>
               <input
@@ -196,15 +192,12 @@ export function ContactPage() {
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder="Internship / Collaboration"
-                className="mt-2 w-full border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-edge bg-beige/40 px-4 py-2.5 text-sm text-charcoal placeholder:text-taupe/60 focus:border-mocha focus:outline-none"
               />
             </div>
 
             <div>
-              <label
-                htmlFor="contact-message"
-                className="block text-xs font-black uppercase tracking-widest text-heading"
-              >
+              <label htmlFor="contact-message" className="block text-xs font-medium text-charcoal">
                 Message
               </label>
               <textarea
@@ -214,20 +207,20 @@ export function ContactPage() {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Write your message here..."
-                className="mt-2 w-full resize-none border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
+                className="mt-1.5 w-full resize-none rounded-xl border border-edge bg-beige/40 px-4 py-2.5 text-sm text-charcoal placeholder:text-taupe/60 focus:border-mocha focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 border-2 border-primary bg-primary px-6 py-4 text-xs font-black uppercase tracking-widest text-on-primary shadow-brutal transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-primary-hover"
+              className="inline-flex items-center gap-2 rounded-full bg-mocha px-6 py-3 text-sm font-medium text-white shadow-soft transition-colors hover:bg-mocha-hover"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
-              Send Message
+              Send via Email Client
             </button>
 
             {status && (
-              <p role="status" className="text-xs font-black uppercase text-primary">
+              <p role="status" className="text-xs font-medium text-mocha">
                 {status}
               </p>
             )}

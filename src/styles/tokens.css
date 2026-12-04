@@ -1,20 +1,24 @@
 /* ==========================================================================
-   Emerald Dark Design Tokens — #071A17 Canvas, #102820 Cards, #10B981 Accent
+   Warm Beige + Mocha Brown + Charcoal Design Tokens
    ========================================================================== */
 
 :root {
-  --color-bg: #071a17;
-  --color-card: #102820;
-  --color-card-hover: #15352a;
-  --color-primary: #10b981;
-  --color-primary-hover: #34d399;
-  --color-on-primary: #041511;
+  --color-bg: #f5f0e8;
+  --color-sand: #dccdbb;
+  --color-mocha: #8b6f47;
+  --color-mocha-hover: #735a38;
+  --color-surface: #ffffff;
+  --color-border: #e5ddd2;
 
-  --color-heading: #ffffff;
-  --color-body: #a7bdb3;
-  --color-border: #204c3e;
+  --color-heading: #242424;
+  --color-body: #6b6258;
 
-  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 10px 30px -12px rgba(36, 36, 36, 0.08);
+  --shadow-soft-hover: 0 18px 38px -14px rgba(36, 36, 36, 0.13);
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-reveal: 480ms;
+  --duration-reveal: 560ms;
 }

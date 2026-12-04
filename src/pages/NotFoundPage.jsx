@@ -11,28 +11,28 @@ export function NotFoundPage() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-24 sm:px-12">
-      <div className="border-2 border-primary bg-card p-8 shadow-brutal-lg sm:p-12">
-        <span className="inline-block border border-primary bg-primary px-3 py-1 text-xs font-black uppercase tracking-widest text-on-primary shadow-brutal-sm">
-          404 ERROR
+    <div className="mx-auto max-w-4xl px-6 py-24 sm:px-8">
+      <div className="rounded-3xl border border-edge bg-surface p-10 shadow-soft sm:p-12">
+        <span className="inline-block rounded-full bg-sand/50 px-3.5 py-1 text-xs font-medium text-mocha">
+          404 Error
         </span>
-        <h1 className="mt-5 text-4xl font-black uppercase text-heading sm:text-5xl">
-          Page not found
+        <h1 className="mt-4 font-display text-4xl font-semibold text-charcoal sm:text-5xl">
+          This page could not be found.
         </h1>
-        <p className="mt-4 max-w-md text-base font-medium text-body">
-          The route you opened does not exist. Head back home or view my projects.
+        <p className="mt-4 max-w-md text-base text-taupe">
+          The link may be mistyped or moved. You can head back home or view my projects.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 border-2 border-primary bg-primary px-5 py-3 text-xs font-black uppercase tracking-widest text-on-primary shadow-brutal-sm hover:bg-primary-hover"
+            className="inline-flex items-center gap-2 rounded-full bg-mocha px-6 py-3 text-sm font-medium text-white shadow-soft hover:bg-mocha-hover"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back Home
           </Link>
           <Link
             to="/projects"
-            className="inline-flex items-center border-2 border-edge bg-bg px-5 py-3 text-xs font-black uppercase tracking-widest text-heading shadow-brutal-sm hover:border-primary hover:text-primary"
+            className="inline-flex items-center rounded-full border border-edge bg-surface px-6 py-3 text-sm font-medium text-charcoal shadow-soft hover:border-mocha/50"
           >
             View Projects
           </Link>

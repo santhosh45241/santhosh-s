@@ -12,15 +12,13 @@ export function CommandPalette({ open, onClose, onOpenResume }) {
 
   const items = useMemo(() => {
     const base = [
-      { id: "home", group: "Section", label: "Home", Icon: Home, action: () => navigate("/") },
-      { id: "about", group: "Section", label: "About Me & Education", Icon: ArrowRight, action: () => navigate("/#about") },
-      { id: "skills", group: "Section", label: "Technical Skills", Icon: ArrowRight, action: () => navigate("/#skills") },
-      { id: "projects-sec", group: "Section", label: "Featured Projects", Icon: ArrowRight, action: () => navigate("/#projects") },
+      { id: "home", group: "Page", label: "Home", Icon: Home, action: () => navigate("/") },
+      { id: "about", group: "Section", label: "About & Education", Icon: ArrowRight, action: () => navigate("/#about") },
       { id: "exp", group: "Section", label: "Experience & Certifications", Icon: ArrowRight, action: () => navigate("/#experience") },
-      { id: "contact-sec", group: "Section", label: "Get In Touch", Icon: Mail, action: () => navigate("/#contact") },
-      { id: "projects", group: "Page", label: "Projects Archive (/projects)", Icon: FolderKanban, action: () => navigate("/projects") },
-      { id: "blog", group: "Page", label: "Blog (/blog)", Icon: ArrowRight, action: () => navigate("/blog") },
-      { id: "contact", group: "Page", label: "Contact Page (/contact)", Icon: Mail, action: () => navigate("/contact") },
+      { id: "skills", group: "Section", label: "Skills & Languages", Icon: ArrowRight, action: () => navigate("/#skills") },
+      { id: "projects", group: "Page", label: "All Projects", Icon: FolderKanban, action: () => navigate("/projects") },
+      { id: "blog", group: "Page", label: "Blog", Icon: ArrowRight, action: () => navigate("/blog") },
+      { id: "contact", group: "Page", label: "Contact", Icon: Mail, action: () => navigate("/contact") },
       ...projects.map((p) => ({
         id: `project-${p.slug}`,
         group: "Case Study",
@@ -90,7 +88,7 @@ export function CommandPalette({ open, onClose, onOpenResume }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-charcoal/35 px-4 pt-20 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
@@ -100,27 +98,27 @@ export function CommandPalette({ open, onClose, onOpenResume }) {
     >
       <div
         onKeyDown={handleKeyDown}
-        className="w-full max-w-lg border-2 border-primary bg-card shadow-brutal-lg"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-edge bg-surface shadow-soft-hover"
       >
-        <div className="flex items-center gap-3 border-b-2 border-edge bg-bg px-4 py-3">
-          <Search className="h-4 w-4 text-primary" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b border-edge bg-beige/40 px-4 py-3.5">
+          <Search className="h-4 w-4 text-mocha" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to section, project, or résumé..."
+            placeholder="Jump to a section, project, or résumé..."
             aria-label="Search commands"
-            className="w-full bg-transparent text-sm font-bold text-heading placeholder:text-body/60 focus:outline-none"
+            className="w-full bg-transparent text-sm text-charcoal placeholder:text-taupe/70 focus:outline-none"
           />
-          <kbd className="border-2 border-edge bg-card px-1.5 py-0.5 text-[10px] font-black text-body">
+          <kbd className="rounded-md border border-edge bg-surface px-2 py-0.5 text-[11px] font-medium text-taupe">
             ESC
           </kbd>
         </div>
 
         <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
           {items.length === 0 ? (
-            <li className="px-3 py-6 text-center text-sm font-bold text-body">
+            <li className="px-3 py-6 text-center text-sm text-taupe">
               No matching commands found.
             </li>
           ) : (
@@ -133,23 +131,17 @@ export function CommandPalette({ open, onClose, onOpenResume }) {
                     type="button"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => runItem(item)}
-                    className={`flex w-full items-center justify-between px-3 py-2.5 text-left text-sm font-bold transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${
                       isSelected
-                        ? "bg-primary text-on-primary"
-                        : "text-heading hover:bg-card-hover"
+                        ? "bg-beige text-mocha"
+                        : "text-charcoal hover:bg-beige/60"
                     }`}
                   >
-                    <span className="flex items-center gap-2.5">
-                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="flex items-center gap-2.5 font-medium">
+                      <Icon className="h-4 w-4 shrink-0 text-mocha" aria-hidden="true" />
                       <span>{item.label}</span>
                     </span>
-                    <span
-                      className={`text-[10px] font-black uppercase tracking-wider ${
-                        isSelected ? "text-on-primary" : "text-body"
-                      }`}
-                    >
-                      {item.group}
-                    </span>
+                    <span className="text-xs text-taupe">{item.group}</span>
                   </button>
                 </li>
               );

@@ -2,16 +2,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
+  ArrowUpRight,
   Award,
-  Briefcase,
   Check,
   Code2,
   Copy,
   Cpu,
-  ExternalLink,
   FileText,
   GraduationCap,
-  Languages,
   Mail,
   MapPin,
   Palette,
@@ -26,8 +24,6 @@ import { certifications } from "../data/certifications";
 import { projects } from "../data/projects";
 import { skillGroups } from "../data/skills";
 import { Reveal } from "../components/Reveal";
-import { SectionHeading } from "../components/SectionHeading";
-import { SubHeading } from "../components/SubHeading";
 import { usePortfolioUI } from "../components/Layout";
 import { usePageMeta } from "../hooks/usePageMeta";
 
@@ -42,8 +38,6 @@ export function HomePage() {
   const { openResume } = usePortfolioUI();
   const [selectedCert, setSelectedCert] = useState(null);
   const [copied, setCopied] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [formStatus, setFormStatus] = useState("");
 
   usePageMeta({
     title: `${profile.name} — ${profile.role}`,
@@ -61,604 +55,411 @@ export function HomePage() {
     }
   }
 
-  function handleContactSubmit(e) {
-    e.preventDefault();
-    const name = form.name.trim();
-    const email = form.email.trim();
-    const message = form.message.trim();
-
-    if (!name || !email || !message) {
-      setFormStatus("Please fill in your name, email, and message.");
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setFormStatus("Please enter a valid email address.");
-      return;
-    }
-
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setFormStatus("Opening your email client...");
-  }
+  const featuredProjects = projects.filter((p) => p.featured);
 
   return (
-    <div>
-      {/* =====================================================================
-          1. HERO (#home) — 50/50 Emerald Dark Split
-         ===================================================================== */}
-      <section
-        id="home"
-        className="flex min-h-[calc(100vh-3.5rem)] flex-col items-stretch bg-bg lg:min-h-screen lg:flex-row"
-      >
-        <div className="flex w-full flex-col justify-center px-6 py-14 sm:px-12 lg:w-1/2 lg:px-14">
+    <div className="mx-auto max-w-6xl px-6 sm:px-8">
+      {/* Hero */}
+      <section className="py-16 sm:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <Reveal>
-            <p className="text-sm font-black uppercase tracking-widest text-primary sm:text-base">
-              HI THERE!
-            </p>
+            <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-4 py-1.5 text-xs font-medium text-mocha shadow-soft">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              {profile.role} &middot; {profile.location}
+            </span>
 
-            <h1 className="mt-3 text-4xl font-black uppercase leading-[1.08] tracking-tight text-heading sm:text-5xl xl:text-6xl">
-              I&apos;M{" "}
-              <span className="mt-2 inline-block border-2 border-primary bg-primary px-3 py-1 text-on-primary shadow-brutal-sm">
-                {profile.name}
-              </span>
+            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.12] text-charcoal sm:text-5xl lg:text-[3.5rem]">
+              Building clean web interfaces and{" "}
+              <span className="italic text-mocha">sensor-driven</span> systems.
             </h1>
 
-            <div className="mt-5">
-              <span className="inline-block border-2 border-primary bg-card px-4 py-1.5 text-xs font-black uppercase tracking-widest text-primary shadow-brutal-sm sm:text-sm">
-                {profile.role}
-              </span>
-            </div>
-
-            <p className="mt-6 max-w-md text-base font-semibold leading-relaxed text-body sm:text-lg">
-              {profile.heroBio}
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-taupe sm:text-lg">
+              I&apos;m <span className="font-medium text-charcoal">{profile.name}</span>, a
+              B.Tech Artificial Intelligence and Data Science student at V.S.B College of
+              Engineering Technical Campus, focused on Python, C basics, graphic design, and
+              practical engineering projects.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#about"
-                className="inline-flex items-center gap-2 border-2 border-primary bg-primary px-7 py-3.5 text-xs font-black uppercase tracking-widest text-on-primary shadow-brutal transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-brutal-lg active:translate-x-0.5 active:translate-y-0.5 sm:text-sm"
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 rounded-full bg-mocha px-6 py-3 text-sm font-medium text-white shadow-soft transition-colors duration-200 hover:bg-mocha-hover"
               >
-                MORE ABOUT ME
+                Explore Projects
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </Link>
 
               <button
                 type="button"
                 onClick={openResume}
-                className="inline-flex items-center gap-2 border-2 border-edge bg-card px-6 py-3.5 text-xs font-black uppercase tracking-widest text-heading shadow-brutal transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary hover:bg-card-hover hover:shadow-brutal-lg active:translate-x-0.5 active:translate-y-0.5 sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-6 py-3 text-sm font-medium text-charcoal shadow-soft transition-colors duration-200 hover:border-mocha/50"
               >
-                <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
-                VIEW RÉSUMÉ
+                <FileText className="h-4 w-4 text-mocha" aria-hidden="true" />
+                View Résumé
               </button>
+
+              <div className="flex items-center gap-4 pl-1">
+                {profile.links.github && (
+                  <a
+                    href={profile.links.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-taupe transition-colors hover:text-mocha"
+                  >
+                    GitHub <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                {profile.links.linkedin && (
+                  <a
+                    href={profile.links.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-taupe transition-colors hover:text-mocha"
+                  >
+                    LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </div>
           </Reveal>
-        </div>
 
-        {/* Right Portrait Column */}
-        <div className="relative h-[52vh] w-full overflow-hidden border-t-[4px] border-edge bg-card lg:h-auto lg:min-h-screen lg:w-1/2 lg:border-l-[4px] lg:border-t-0">
-          <img
-            src={profile.avatar}
-            alt={`Portrait of ${profile.name}`}
-            width={800}
-            height={1000}
-            className="h-full w-full object-cover object-[center_18%]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute bottom-6 right-6 hidden h-24 w-5 border-2 border-bg bg-primary shadow-brutal-sm lg:block"
-          />
+          <Reveal delayMs={100} className="mx-auto w-full max-w-[300px] lg:max-w-none">
+            <div className="overflow-hidden rounded-3xl border border-edge bg-surface p-2.5 shadow-soft">
+              <img
+                src={profile.avatar}
+                alt={`Portrait of ${profile.name}`}
+                width={600}
+                height={750}
+                className="aspect-[4/5] w-full rounded-2xl object-cover object-[center_18%]"
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* =====================================================================
-          2. ABOUT ME (#about)
-         ===================================================================== */}
-      <section id="about" className="border-t-2 border-edge bg-bg px-6 py-20 sm:px-12">
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <div
-              aria-hidden="true"
-              className="mx-auto mb-12 h-2 w-24 border-2 border-primary bg-primary shadow-brutal-sm"
-            />
-
-            <div className="mx-auto max-w-4xl">
-              <h2 className="text-2xl font-black uppercase tracking-tight text-heading sm:text-3xl">
-                ABOUT{" "}
-                <span className="inline-block border-2 border-primary bg-primary px-3 py-0.5 text-on-primary shadow-brutal-sm">
-                  {profile.name}
-                </span>
-              </h2>
-              <p className="mt-5 text-base font-medium leading-relaxed text-body sm:text-lg">
-                {profile.summary}
+      {/* About, What I Do & Education */}
+      <section id="about" className="scroll-mt-24 border-t border-edge py-20">
+        <Reveal>
+          <div className="grid gap-10 lg:grid-cols-[0.38fr_0.62fr]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mocha">
+                About
               </p>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-charcoal sm:text-4xl">
+                Background &amp; Education
+              </h2>
             </div>
-          </Reveal>
 
-          <div
-            aria-hidden="true"
-            className="my-16 h-[2px] w-full bg-edge"
-          />
+            <div className="space-y-8">
+              <p className="text-base leading-relaxed text-taupe">{profile.summary}</p>
 
-          {/* What I Do! */}
-          <Reveal>
-            <SubHeading title="WHAT I DO!" />
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
-              {profile.whatIDo.map((item) => {
-                const Icon = WHAT_I_DO_ICONS[item.icon] || Code2;
-                return (
+              <div className="grid gap-5 sm:grid-cols-2">
+                {profile.education.map((edu) => (
                   <div
-                    key={item.id}
-                    className="flex items-start gap-5 border-2 border-edge bg-card p-6 shadow-brutal transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary hover:shadow-brutal-lg"
+                    key={edu.degree}
+                    className="rounded-2xl border border-edge bg-surface p-6 shadow-soft"
                   >
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
-                      <Icon className="h-7 w-7 text-on-primary" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h4 className="text-base font-black uppercase tracking-tight text-heading sm:text-lg">
-                        {item.title}
-                      </h4>
-                      <p className="mt-1.5 text-sm font-medium leading-relaxed text-body">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </Reveal>
-
-          <div
-            aria-hidden="true"
-            className="my-16 h-[2px] w-full bg-edge"
-          />
-
-          {/* Education Timeline */}
-          <Reveal>
-            <SubHeading title="EDUCATION" icon={GraduationCap} />
-            <div className="ml-4 space-y-10 border-l-[3px] border-primary pl-8">
-              {profile.education.map((edu) => (
-                <div key={edu.degree} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[45px] top-1 h-6 w-6 border-2 border-bg bg-primary shadow-brutal-sm"
-                  />
-                  <div className="border-2 border-edge bg-card p-6 shadow-brutal">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <h4 className="text-lg font-black uppercase tracking-tight text-heading">
-                        {edu.degree}
-                      </h4>
-                      <span className="border-2 border-primary bg-primary px-3 py-1 text-xs font-black uppercase tracking-wider text-on-primary shadow-brutal-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <GraduationCap className="h-4 w-4 text-mocha" aria-hidden="true" />
+                      <span className="rounded-full bg-sand/50 px-3 py-0.5 text-xs font-medium text-charcoal">
                         {edu.period}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm font-semibold text-body">
-                      {edu.institution}
-                    </p>
+                    <h3 className="mt-4 font-display text-lg font-semibold text-charcoal">
+                      {edu.degree}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-taupe">{edu.institution}</p>
                     {edu.detail && (
-                      <p className="mt-3 inline-block border-2 border-edge bg-bg px-3 py-1 text-xs font-black uppercase tracking-wider text-primary">
-                        {edu.detail}
-                      </p>
+                      <p className="mt-3 text-xs font-semibold text-mocha">{edu.detail}</p>
                     )}
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </Reveal>
+          </div>
+        </Reveal>
 
-          <div
-            aria-hidden="true"
-            className="my-16 h-[2px] w-full bg-edge"
-          />
-
-          {/* Languages */}
-          <Reveal>
-            <SubHeading title="LANGUAGES" icon={Languages} />
-            <div className="grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
-              {profile.languages.map((lang) => (
+        <Reveal delayMs={80}>
+          <div className="mt-14 grid gap-5 sm:grid-cols-2">
+            {profile.whatIDo.map((item) => {
+              const Icon = WHAT_I_DO_ICONS[item.icon] || Code2;
+              return (
                 <div
-                  key={lang.code}
-                  className="flex items-center justify-between border-2 border-edge bg-card p-6 shadow-brutal transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary"
+                  key={item.id}
+                  className="flex items-start gap-4 rounded-2xl border border-edge bg-surface p-6 shadow-soft transition-shadow duration-200 hover:shadow-soft-hover"
                 >
-                  <span className="text-lg font-black uppercase tracking-wide text-heading">
-                    {lang.name}
-                  </span>
-                  <span className="flex h-12 w-12 items-center justify-center border-2 border-primary bg-primary text-sm font-black text-on-primary shadow-brutal-sm">
-                    {lang.code}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          3. SKILLS (#skills)
-         ===================================================================== */}
-      <section id="skills" className="border-t-2 border-edge bg-bg px-6 py-20 sm:px-12">
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <SectionHeading prefix="TECHNICAL" highlight="SKILLS" />
-
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              {skillGroups.map((group) => (
-                <div
-                  key={group.area}
-                  className="border-2 border-edge bg-card shadow-brutal"
-                >
-                  <div className="flex items-center gap-2.5 border-b-2 border-edge bg-primary px-5 py-3 shadow-brutal-sm">
-                    <Code2 className="h-4 w-4 text-on-primary" aria-hidden="true" />
-                    <h3 className="text-sm font-black uppercase tracking-widest text-on-primary">
-                      {group.area}
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand/45 text-mocha">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold text-charcoal">
+                      {item.title}
                     </h3>
-                  </div>
-
-                  <div className="flex flex-wrap gap-3 p-6">
-                    {group.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className="border-2 border-edge bg-bg px-4 py-2 text-xs font-bold text-heading shadow-brutal-sm transition-colors duration-150 hover:border-primary hover:bg-primary hover:text-on-primary sm:text-sm"
-                      >
-                        {skill}
-                      </span>
-                    ))}
+                    <p className="mt-1 text-sm leading-relaxed text-taupe">
+                      {item.description}
+                    </p>
                   </div>
                 </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
+              );
+            })}
+          </div>
+        </Reveal>
       </section>
 
-      {/* =====================================================================
-          4. PROJECTS (#projects)
-         ===================================================================== */}
-      <section id="projects" className="border-t-2 border-edge bg-bg px-6 py-20 sm:px-12">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <SectionHeading prefix="COMPLETED" highlight="PROJECTS" />
+      {/* Experience & Certifications */}
+      <section id="experience" className="scroll-mt-24 border-t border-edge py-20">
+        <Reveal>
+          <div className="grid gap-10 lg:grid-cols-[0.38fr_0.62fr]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mocha">
+                Experience
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-charcoal sm:text-4xl">
+                Internship &amp; Certifications
+              </h2>
+            </div>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project) => (
+            <div className="space-y-6">
+              {experience.map((item) => (
                 <article
-                  key={project.slug}
-                  className="flex h-full flex-col border-2 border-edge bg-card p-6 shadow-brutal transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary hover:shadow-brutal-lg"
+                  key={item.id}
+                  className="rounded-2xl border border-edge bg-surface p-6 shadow-soft sm:p-7"
                 >
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-black uppercase tracking-widest text-primary">
-                    <span>{project.category}</span>
-                    <span className="text-body">{project.period}</span>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                      <h3 className="font-display text-xl font-semibold text-charcoal">
+                        {item.role}
+                      </h3>
+                      <p className="text-sm font-medium text-mocha">{item.organization}</p>
+                    </div>
+                    <span className="rounded-full bg-beige px-3 py-1 text-xs font-medium text-taupe">
+                      {item.period}
+                    </span>
                   </div>
 
-                  <h3 className="mt-3 text-xl font-black uppercase tracking-tight text-heading">
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      className="hover:text-primary"
-                    >
-                      {project.title}
-                    </Link>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-taupe">
+                    {item.highlights.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+
+              <div className="rounded-2xl border border-edge bg-surface p-6 shadow-soft sm:p-7">
+                <div className="flex items-center gap-2">
+                  <Award className="h-4 w-4 text-mocha" aria-hidden="true" />
+                  <h3 className="font-display text-lg font-semibold text-charcoal">
+                    Certifications
                   </h3>
+                </div>
+                <ul className="mt-4 divide-y divide-edge">
+                  {certifications.map((cert) => (
+                    <li
+                      key={cert.id}
+                      className="flex flex-col justify-between gap-2 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
+                    >
+                      <div>
+                        <p className="text-sm font-medium text-charcoal">{cert.title}</p>
+                        <p className="text-xs text-taupe">{cert.issuer}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCert(cert)}
+                        className="w-fit rounded-full border border-edge bg-beige/70 px-3.5 py-1 text-xs font-medium text-mocha transition-colors hover:border-mocha"
+                      >
+                        Details
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
 
-                  <p className="mt-3 flex-grow text-sm font-medium leading-relaxed text-body">
-                    {project.summary}
-                  </p>
+      {/* Featured Projects */}
+      <section id="projects" className="scroll-mt-24 border-t border-edge py-20">
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mocha">
+                Selected Work
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-charcoal sm:text-4xl">
+                Featured Projects
+              </h2>
+            </div>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-mocha transition-colors hover:text-mocha-hover"
+            >
+              View all projects
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-6">
+            {featuredProjects.map((project) => (
+              <article
+                key={project.slug}
+                className="rounded-2xl border border-edge bg-surface p-7 shadow-soft transition-shadow duration-200 hover:shadow-soft-hover sm:p-9"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full bg-sand/50 px-3 py-1 text-xs font-medium text-charcoal">
+                    {project.category}
+                  </span>
+                  <span className="text-xs text-taupe">{project.period}</span>
+                </div>
+
+                <h3 className="mt-4 font-display text-2xl font-semibold text-charcoal">
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    className="transition-colors hover:text-mocha"
+                  >
+                    {project.title}
+                  </Link>
+                </h3>
+
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-taupe sm:text-base">
+                  {project.summary}
+                </p>
+
+                <ul className="mt-5 grid gap-2.5 text-sm text-taupe sm:grid-cols-2">
+                  {project.whatIBuilt.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mocha" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-edge pt-5">
+                  <div className="flex flex-wrap gap-2">
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="border border-primary/50 bg-bg px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-primary shadow-brutal-sm"
+                        className="rounded-full border border-edge bg-beige/60 px-3 py-1 text-xs font-medium text-taupe"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-2 border-t-2 border-edge pt-4">
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1 border-2 border-primary bg-primary px-3 py-1.5 text-xs font-black uppercase tracking-wider text-on-primary shadow-brutal-sm transition-colors hover:bg-primary-hover"
-                    >
-                      Case Study
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-
-                    {project.links.code ? (
-                      <a
-                        href={project.links.code}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 border-2 border-edge bg-bg px-3 py-1.5 text-xs font-black uppercase text-heading shadow-brutal-sm hover:border-primary hover:text-primary"
-                      >
-                        Code
-                      </a>
-                    ) : (
-                      <span className="border border-dashed border-edge px-2.5 py-1 text-[10px] font-bold uppercase text-body/70">
-                        Code: TODO
-                      </span>
-                    )}
-
-                    {project.links.demo && (
-                      <a
-                        href={project.links.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="ml-auto inline-flex items-center gap-1 border-2 border-edge bg-bg px-3 py-1.5 text-xs font-black uppercase text-heading shadow-brutal-sm hover:border-primary hover:text-primary"
-                      >
-                        Demo
-                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-10 text-center">
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 border-2 border-edge bg-card px-6 py-3 text-xs font-black uppercase tracking-widest text-heading shadow-brutal transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-on-primary"
-              >
-                View Full Projects Archive
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
-        </div>
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-mocha px-5 py-2 text-xs font-medium text-white shadow-soft transition-colors hover:bg-mocha-hover"
+                  >
+                    Read Case Study
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
-      {/* =====================================================================
-          5. EXPERIENCE & CERTIFICATIONS (#experience)
-         ===================================================================== */}
-      <section id="experience" className="border-t-2 border-edge bg-bg px-6 py-20 sm:px-12">
-        <div className="mx-auto max-w-4xl">
-          <Reveal>
-            <SectionHeading prefix="EXPERIENCE &" highlight="CERTIFICATIONS" />
-
-            {/* Internship & Work */}
-            <SubHeading title="INTERNSHIP & WORK" icon={Briefcase} />
-            <div className="relative ml-3 space-y-8 border-l-[3px] border-primary pl-8">
-              {experience.map((item) => (
-                <div key={item.id} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[46px] top-6 h-6 w-6 border-2 border-bg bg-primary shadow-brutal-sm"
-                  />
-                  <article className="border-2 border-edge bg-card p-6 shadow-brutal">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <h4 className="text-lg font-black uppercase tracking-tight text-heading">
-                          {item.role}
-                        </h4>
-                        <p className="mt-1 inline-block bg-primary px-2 py-0.5 text-xs font-black uppercase tracking-wider text-on-primary">
-                          {item.organization}
-                        </p>
-                      </div>
-                      <span className="whitespace-nowrap border-2 border-edge bg-bg px-3 py-1 text-xs font-black uppercase text-body shadow-brutal-sm">
-                        {item.period}
-                      </span>
-                    </div>
-
-                    <ul className="mt-4 list-disc space-y-2 pl-5 text-sm font-medium leading-relaxed text-body">
-                      {item.highlights.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                  </article>
-                </div>
-              ))}
+      {/* Skills */}
+      <section id="skills" className="scroll-mt-24 border-t border-edge py-20">
+        <Reveal>
+          <div className="grid gap-10 lg:grid-cols-[0.38fr_0.62fr]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mocha">
+                Capabilities
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-charcoal sm:text-4xl">
+                Skills &amp; Languages
+              </h2>
             </div>
 
-            <div
-              aria-hidden="true"
-              className="my-16 h-[2px] w-full bg-edge"
-            />
-
-            {/* Certifications */}
-            <SubHeading title="CERTIFICATIONS" icon={Award} />
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {certifications.map((cert) => (
+            <div className="grid gap-5 sm:grid-cols-2">
+              {skillGroups.map((group) => (
                 <div
-                  key={cert.id}
-                  onClick={() => setSelectedCert(cert)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setSelectedCert(cert);
-                    }
-                  }}
-                  className="flex cursor-pointer flex-col justify-between border-2 border-edge bg-card p-6 shadow-brutal transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary hover:shadow-brutal-lg"
+                  key={group.area}
+                  className="rounded-2xl border border-edge bg-surface p-6 shadow-soft"
                 >
-                  <div>
-                    <span className="inline-block border border-primary bg-primary px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-on-primary shadow-brutal-sm">
-                      {cert.issuer}
-                    </span>
-                    <h4 className="mt-3 text-base font-black uppercase tracking-tight text-heading">
-                      {cert.title}
-                    </h4>
-                    <p className="mt-2 text-sm font-medium text-body">
-                      {cert.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5">
-                    <span className="inline-flex items-center gap-1.5 border-2 border-edge bg-bg px-3 py-1.5 text-xs font-black uppercase tracking-wider text-heading shadow-brutal-sm">
-                      VIEW CERTIFICATE &rarr;
-                    </span>
+                  <h3 className="font-display text-lg font-semibold text-charcoal">
+                    {group.area}
+                  </h3>
+                  <div className="mt-3.5 flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border border-edge bg-beige/70 px-3 py-1 text-xs font-medium text-charcoal"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
               ))}
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </section>
 
-      {/* =====================================================================
-          6. CONTACT (#contact)
-         ===================================================================== */}
-      <section id="contact" className="border-t-2 border-edge bg-bg px-6 py-20 sm:px-12">
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <SectionHeading prefix="GET IN" highlight="TOUCH" />
-
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-              {/* Left Column */}
-              <div>
-                <h3 className="text-2xl font-black uppercase tracking-tight text-heading">
-                  Let&apos;s Connect
-                </h3>
-                <p className="mt-3 max-w-md text-base font-medium leading-relaxed text-body">
-                  Open to internships, technical collaborations, and entry-level software
-                  opportunities.
+      {/* Contact Callout */}
+      <section id="contact" className="scroll-mt-24 border-t border-edge py-20">
+        <Reveal>
+          <div className="rounded-3xl border border-edge bg-surface p-8 shadow-soft sm:p-12">
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+              <div className="max-w-xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mocha">
+                  Get in Touch
                 </p>
-
-                <div className="mt-8 space-y-6">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
-                      <Phone className="h-5 w-5 text-on-primary" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-black uppercase tracking-widest text-primary">
-                        Phone
-                      </p>
-                      <a
-                        href={`tel:${profile.phone}`}
-                        className="text-base font-black text-heading hover:text-primary"
-                      >
-                        {profile.phone}
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
-                      <Mail className="h-5 w-5 text-on-primary" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-black uppercase tracking-widest text-primary">
-                        Email
-                      </p>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <a
-                          href={`mailto:${profile.email}`}
-                          className="break-all text-base font-black text-heading hover:text-primary"
-                        >
-                          {profile.email}
-                        </a>
-                        <button
-                          type="button"
-                          onClick={copyEmail}
-                          className="inline-flex items-center gap-1 border-2 border-edge bg-card px-2 py-0.5 text-[10px] font-black uppercase text-heading shadow-brutal-sm hover:border-primary hover:bg-primary hover:text-on-primary"
-                        >
-                          {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                          {copied ? "Copied" : "Copy"}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-primary bg-primary shadow-brutal-sm">
-                      <MapPin className="h-5 w-5 text-on-primary" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-black uppercase tracking-widest text-primary">
-                        Location
-                      </p>
-                      <p className="text-sm font-bold text-heading">
-                        {profile.fullAddress}
-                      </p>
-                    </div>
-                  </div>
+                <h2 className="mt-2 font-display text-3xl font-semibold text-charcoal">
+                  Open to internships and entry-level opportunities.
+                </h2>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-taupe">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Mail className="h-4 w-4 text-mocha" aria-hidden="true" />
+                    {profile.email}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Phone className="h-4 w-4 text-mocha" aria-hidden="true" />
+                    {profile.phone}
+                  </span>
                 </div>
               </div>
 
-              {/* Right Column: Form */}
-              <form
-                onSubmit={handleContactSubmit}
-                noValidate
-                className="space-y-5 border-2 border-edge bg-card p-6 shadow-brutal sm:p-8"
-              >
-                <div>
-                  <label
-                    htmlFor="home-name"
-                    className="block text-xs font-black uppercase tracking-widest text-heading"
-                  >
-                    Name
-                  </label>
-                  <input
-                    id="home-name"
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Your name"
-                    className="mt-2 w-full border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="home-email"
-                    className="block text-xs font-black uppercase tracking-widest text-heading"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="home-email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="you@example.com"
-                    className="mt-2 w-full border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="home-msg"
-                    className="block text-xs font-black uppercase tracking-widest text-heading"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="home-msg"
-                    rows={4}
-                    required
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Write your message..."
-                    className="mt-2 w-full resize-none border-2 border-edge bg-bg px-4 py-3 text-sm font-semibold text-heading placeholder:text-body/50 focus:border-primary focus:outline-none"
-                  />
-                </div>
-
+              <div className="flex flex-wrap items-center gap-3">
                 <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 border-2 border-primary bg-primary px-6 py-4 text-xs font-black uppercase tracking-widest text-on-primary shadow-brutal transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-brutal-lg"
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-2 rounded-full border border-edge bg-beige/60 px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:border-mocha/50"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  Send Message
+                  {copied ? (
+                    <>
+                      <Check className="h-4 w-4 text-mocha" aria-hidden="true" />
+                      Copied Email
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 text-mocha" aria-hidden="true" />
+                      Copy Email
+                    </>
+                  )}
                 </button>
 
-                {formStatus && (
-                  <p role="status" className="text-xs font-black uppercase text-primary">
-                    {formStatus}
-                  </p>
-                )}
-              </form>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-mocha px-6 py-2.5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-mocha-hover"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  Send a Message
+                </Link>
+              </div>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </section>
 
-      {/* Certificate Lightbox Modal */}
+      {/* Certificate Modal */}
       {selectedCert && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/40 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="cert-modal-title"
@@ -666,50 +467,34 @@ export function HomePage() {
             if (e.target === e.currentTarget) setSelectedCert(null);
           }}
         >
-          <div className="relative w-full max-w-xl border-2 border-primary bg-card shadow-brutal-lg">
+          <div className="relative w-full max-w-lg rounded-2xl border border-edge bg-surface p-7 shadow-soft-hover">
             <button
               type="button"
               onClick={() => setSelectedCert(null)}
-              aria-label="Close certificate preview"
-              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center border-2 border-edge bg-bg text-heading shadow-brutal-sm hover:border-primary hover:text-primary"
+              aria-label="Close certificate details"
+              className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-edge bg-surface text-taupe hover:text-charcoal"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="bg-bg p-8">
-              {selectedCert.certificateImage ? (
-                <img
-                  src={selectedCert.certificateImage}
-                  alt={selectedCert.title}
-                  className="mx-auto max-h-[65vh] border-2 border-edge object-contain"
-                />
-              ) : (
-                <div className="border-2 border-dashed border-edge bg-card p-8 text-center">
-                  <Award className="mx-auto h-10 w-10 text-primary" aria-hidden="true" />
-                  <h4
-                    id="cert-modal-title"
-                    className="mt-4 text-lg font-black uppercase text-heading"
-                  >
-                    {selectedCert.title}
-                  </h4>
-                  <p className="mt-2 text-sm font-medium text-body">
-                    {selectedCert.description}
-                  </p>
-                  <p className="mt-4 inline-block border border-edge bg-bg px-3 py-1 text-xs font-bold text-body/80">
-                    TODO: Add certificateImage path in src/data/certifications.js
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="border-t-2 border-edge bg-primary px-6 py-4">
-              <p className="text-xs font-black uppercase tracking-widest text-on-primary">
-                {selectedCert.issuer}
+            <span className="inline-block rounded-full bg-sand/50 px-3 py-1 text-xs font-medium text-mocha">
+              {selectedCert.issuer}
+            </span>
+            <h3
+              id="cert-modal-title"
+              className="mt-4 font-display text-2xl font-semibold text-charcoal"
+            >
+              {selectedCert.title}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-taupe">
+              {selectedCert.description}
+            </p>
+            {!selectedCert.certificateImage && (
+              <p className="mt-4 rounded-xl border border-edge bg-beige/60 px-4 py-2.5 text-xs text-taupe">
+                TODO: Add <code>certificateImage</code> in <code>src/data/certifications.js</code>{" "}
+                if you want to display a scan here.
               </p>
-              <p className="mt-0.5 text-sm font-black text-on-primary">
-                {selectedCert.title}
-              </p>
-            </div>
+            )}
           </div>
         </div>
       )}

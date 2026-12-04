@@ -7,8 +7,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
-    font-family: var(--font-inter);
+    color-scheme: light;
+    font-family: var(--font-sans);
     background-color: var(--color-bg);
     color: var(--color-body);
     -webkit-font-smoothing: antialiased;
@@ -19,44 +19,47 @@
     min-height: 100vh;
     background-color: var(--color-bg);
     color: var(--color-body);
+    line-height: 1.7;
   }
 
   h1,
   h2,
   h3,
   h4 {
+    font-family: var(--font-display);
     color: var(--color-heading);
+    letter-spacing: -0.015em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-mocha);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   ::selection {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
+    background-color: var(--color-sand);
+    color: var(--color-heading);
   }
 }
 
-/* Custom Dark Emerald Scrollbar */
+/* Subtle Warm Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
 
 ::-webkit-scrollbar-track {
   background: var(--color-bg);
-  border-left: 2px solid var(--color-border);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
+  background: var(--color-sand);
+  border-radius: 999px;
   border: 2px solid var(--color-bg);
-  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary-hover);
+  background: var(--color-mocha);
 }
 
 /* Skip Link */
@@ -65,25 +68,23 @@
   left: -9999px;
   top: 0;
   z-index: 100;
-  padding: 0.75rem 1.25rem;
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: 900;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  padding: 0.7rem 1.2rem;
+  background-color: var(--color-mocha);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border-radius: 999px;
 }
 
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
-  border: 2px solid var(--color-heading);
 }
 
-/* Scroll Reveal */
+/* Smooth Fade-In Reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
     opacity var(--duration-reveal) var(--ease-out),
     transform var(--duration-reveal) var(--ease-out);
