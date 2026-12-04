@@ -73,7 +73,7 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
         {/* Navigation Buttons */}
         <nav
           aria-label="Primary Sections"
-          className="flex-1 space-y-2.5 overflow-y-auto bg-card p-4"
+          className="flex-1 space-y-3 overflow-y-auto bg-card p-4"
         >
           {sidebarNavItems.map((item) => {
             const Icon = ICON_MAP[item.icon] || Home;
@@ -87,10 +87,10 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
                 key={item.id}
                 type="button"
                 onClick={() => handleSectionClick(item.id)}
-                className={`flex w-full items-center gap-2.5 border-2 px-4 py-3 text-left text-[11px] font-black tracking-widest shadow-brutal-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 ${
+                className={`flex w-full items-center gap-2.5 px-4 py-3 text-left text-[11px] font-black tracking-widest transition-all duration-150 hover:-translate-y-0.5 ${
                   isActive
-                    ? "border-primary bg-primary text-on-primary"
-                    : "border-edge bg-bg text-heading hover:border-primary hover:bg-card-hover"
+                    ? "side-pill-active bg-primary text-on-primary"
+                    : "side-pill bg-bg text-heading hover:bg-card-hover"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -100,13 +100,13 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
           })}
 
           {/* Quick Utility Row: Blog, CV, Cmd+K */}
-          <div className="grid grid-cols-3 gap-2 pt-2">
+          <div className="grid grid-cols-3 gap-2.5 pt-2">
             <Link
               to="/blog"
-              className={`border-2 px-2 py-2 text-center text-[10px] font-black uppercase tracking-wider shadow-brutal-sm transition-colors ${
+              className={`px-2 py-2 text-center text-[10px] font-black uppercase tracking-wider transition-all duration-150 hover:-translate-y-0.5 ${
                 pathname === "/blog"
-                  ? "border-primary bg-primary text-on-primary"
-                  : "border-edge bg-bg text-heading hover:border-primary"
+                  ? "side-pill-active bg-primary text-on-primary"
+                  : "side-pill bg-bg text-heading"
               }`}
             >
               Blog
@@ -114,7 +114,7 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
             <button
               type="button"
               onClick={onOpenResume}
-              className="border-2 border-edge bg-bg px-2 py-2 text-center text-[10px] font-black uppercase tracking-wider text-heading shadow-brutal-sm transition-colors hover:border-primary hover:text-primary"
+              className="side-pill bg-bg px-2 py-2 text-center text-[10px] font-black uppercase tracking-wider text-heading transition-all duration-150 hover:-translate-y-0.5 hover:text-primary"
             >
               CV
             </button>
@@ -122,7 +122,7 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
               type="button"
               onClick={onOpenPalette}
               aria-label="Open command palette"
-              className="inline-flex items-center justify-center gap-1 border-2 border-edge bg-bg px-2 py-2 text-[10px] font-black uppercase text-heading shadow-brutal-sm transition-colors hover:border-primary hover:text-primary"
+              className="side-pill inline-flex items-center justify-center gap-1 bg-bg px-2 py-2 text-[10px] font-black uppercase text-heading transition-all duration-150 hover:-translate-y-0.5 hover:text-primary"
             >
               <Command className="h-3 w-3" aria-hidden="true" />K
             </button>
@@ -131,14 +131,14 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
 
         {/* Sidebar Footer */}
         <div className="border-t-2 border-edge bg-bg px-4 py-4 text-center">
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-3.5">
             {profile.links.github && (
               <a
                 href={profile.links.github}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="inline-flex h-10 w-10 items-center justify-center border-2 border-edge bg-card text-heading shadow-brutal-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-on-primary"
+                className="side-pill inline-flex h-10 w-10 items-center justify-center bg-card text-heading transition-all duration-150 hover:-translate-y-0.5 hover:bg-primary hover:text-on-primary"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -149,7 +149,7 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center border-2 border-edge bg-card text-heading shadow-brutal-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-on-primary"
+                className="side-pill inline-flex h-10 w-10 items-center justify-center bg-card text-heading transition-all duration-150 hover:-translate-y-0.5 hover:bg-primary hover:text-on-primary"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -158,7 +158,7 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
               type="button"
               onClick={onOpenResume}
               aria-label="Open Résumé"
-              className="inline-flex h-10 w-10 items-center justify-center border-2 border-edge bg-card text-heading shadow-brutal-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-on-primary"
+              className="side-pill inline-flex h-10 w-10 items-center justify-center bg-card text-heading transition-all duration-150 hover:-translate-y-0.5 hover:bg-primary hover:text-on-primary"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -179,12 +179,12 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
           {profile.name}
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenPalette}
             aria-label="Open command palette"
-            className="inline-flex h-9 items-center gap-1 border-2 border-edge bg-bg px-2.5 text-xs font-black text-heading shadow-brutal-sm"
+            className="side-pill inline-flex h-9 items-center gap-1 bg-bg px-3 text-xs font-black text-heading"
           >
             <Command className="h-3.5 w-3.5 text-primary" aria-hidden="true" />K
           </button>
@@ -193,7 +193,7 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center border-2 border-primary bg-primary text-on-primary shadow-brutal-sm"
+            className="side-pill-active inline-flex h-9 w-9 items-center justify-center bg-primary text-on-primary"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -203,7 +203,7 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
       {/* Mobile Slide-Down Drawer */}
       {mobileOpen && (
         <div className="fixed inset-x-0 top-14 z-30 border-b-2 border-edge bg-bg p-4 shadow-brutal-lg md:hidden">
-          <nav aria-label="Mobile Navigation" className="grid gap-2">
+          <nav aria-label="Mobile Navigation" className="grid gap-3">
             {sidebarNavItems.map((item) => {
               const Icon = ICON_MAP[item.icon] || Home;
               return (
@@ -211,18 +211,18 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
                   key={item.id}
                   type="button"
                   onClick={() => handleSectionClick(item.id)}
-                  className="flex items-center gap-2.5 border-2 border-edge bg-card px-3.5 py-2.5 text-left text-xs font-black tracking-widest text-heading shadow-brutal-sm"
+                  className="side-pill flex items-center gap-2.5 bg-card px-4 py-2.5 text-left text-xs font-black tracking-widest text-heading"
                 >
                   <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>{item.label}</span>
                 </button>
               );
             })}
-            <div className="grid grid-cols-2 gap-2 pt-1">
+            <div className="grid grid-cols-2 gap-3 pt-1">
               <Link
                 to="/blog"
                 onClick={() => setMobileOpen(false)}
-                className="border-2 border-edge bg-card px-3 py-2 text-center text-xs font-black uppercase tracking-widest text-heading shadow-brutal-sm"
+                className="side-pill bg-card px-3 py-2 text-center text-xs font-black uppercase tracking-widest text-heading"
               >
                 Blog
               </Link>
@@ -232,7 +232,7 @@ export function Sidebar({ activeSection, onOpenPalette, onOpenResume }) {
                   setMobileOpen(false);
                   onOpenResume();
                 }}
-                className="border-2 border-primary bg-primary px-3 py-2 text-center text-xs font-black uppercase tracking-widest text-on-primary shadow-brutal-sm"
+                className="side-pill-active bg-primary px-3 py-2 text-center text-xs font-black uppercase tracking-widest text-on-primary"
               >
                 View Résumé
               </button>
